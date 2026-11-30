@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Car Rental Management Platform</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+        }
+
+        header {
+            background-color: #172554;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        nav {
+            background-color: #1e3a8a;
+            padding: 12px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+            font-weight: bold;
+        }
+
+        .home {
+            text-align: center;
+            padding: 40px;
+            background-color: #dbeafe;
+        }
+
+        .home h2 {
+            color: #172554;
+        }
+
+        .cars {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .car-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .car {
+            background-color: white;
+            width: 250px;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 0 8px gray;
+        }
+
+        .car img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        button {
+            background-color: #1e40af;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: #172554;
+        }
+
+        .booking {
+            background-color: white;
+            width: 320px;
+            margin: 30px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 8px gray;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px;
+            box-sizing: border-box;
+        }
+
+        footer {
+            background-color: #172554;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Car Rental Management Platform</h1>
+        <p>Rent Your Dream Car Easily!</p>
+    </header>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#cars">Available Cars</a>
+        <a href="#booking">Book Now</a>
+    </nav>
+
+    <section class="home" id="home">
+        <h2>Welcome to Our Car Rental Platform</h2>
+        <p>Choose your favourite car and enjoy a comfortable journey.</p>
+        <a href="#cars">
+            <button>Explore Cars</button>
+        </a>
+    </section>
+
+    <section class="cars" id="cars">
+        <h2>Our Available Cars</h2>
+
+        <div class="car-container">
+
+            <div class="car">
+                <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=500" alt="Swift car">
+                <h3>Maruti Swift</h3>
+                <p>Price: ₹1500 / Day</p>
+                <button onclick="selectCar('Maruti Swift')">Book Now</button>
+            </div>
+
+            <div class="car">
+                <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=500" alt="Sports car">
+                <h3>Hyundai Creta</h3>
+                <p>Price: ₹2500 / Day</p>
+                <button onclick="selectCar('Hyundai Creta')">Book Now</button>
+            </div>
+
+            <div class="car">
+                <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=500" alt="SUV car">
+                <h3>Mahindra Scorpio</h3>
+                <p>Price: ₹3000 / Day</p>
+                <button onclick="selectCar('Mahindra Scorpio')">Book Now</button>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="booking" id="booking">
+        <h2>Car Booking Form</h2>
+
+        <form onsubmit="bookCar(event)">
+
+            <label>Your Name:</label>
+            <input type="text" id="name" placeholder="Enter your name" required>
+
+            <label>Select Car:</label>
+            <select id="carName" required>
+                <option value="">Choose a Car</option>
+                <option value="Maruti Swift">Maruti Swift</option>
+                <option value="Hyundai Creta">Hyundai Creta</option>
+                <option value="Mahindra Scorpio">Mahindra Scorpio</option>
+            </select>
+
+            <label>Rental Days:</label>
+            <input type="number" id="days" min="1" placeholder="Enter number of days" required>
+
+            <button type="submit">Confirm Booking</button>
+
+        </form>
+
+        <h3 id="result"></h3>
+    </section>
+
+    <footer>
+        <p>© 2026 Car Rental Management Platform</p>
+        <p>Created for LPU HTML Project</p>
+    </footer>
+
+    <script>
+
+        function selectCar(car) {
+            document.getElementById("carName").value = car;
+            document.getElementById("booking").scrollIntoView();
+        }
+
+        function bookCar(event) {
+
+            event.preventDefault();
+
+            let name = document.getElementById("name").value;
+            let car = document.getElementById("carName").value;
+            let days = Number(document.getElementById("days").value);
+
+            let price = 0;
+
+            if (car === "Maruti Swift") {
+                price = 1500;
+            }
+            else if (car === "Hyundai Creta") {
+                price = 2500;
+            }
+            else if (car === "Mahindra Scorpio") {
+                price = 3000;
+            }
+
+            let total = price * days;
+
+            document.getElementById("result").innerHTML =
+                "Booking Successful!<br>" +
+                "Name: " + name + "<br>" +
+                "Car: " + car + "<br>" +
+                "Days: " + days + "<br>" +
+                "Total Amount: ₹" + total;
+        }
+
+    </script>
+
+</body>
+</html>
